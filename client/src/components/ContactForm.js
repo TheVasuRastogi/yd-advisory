@@ -6,6 +6,11 @@ import {
   FiSend, FiCheckCircle, FiAlertCircle, FiLoader, FiUser, FiMail,
 } from 'react-icons/fi';
 import { emailjsService } from '../services/emailjsService';
+import {
+  phoneInputProps,
+  phoneRegisterOptional,
+  handlePhoneInput,
+} from '../utils/phone';
 
 const ContactFormContainer = styled.div`
   width: 100%;
@@ -466,15 +471,10 @@ const ContactForm = ({ hideHeader = false }) => {
               <Label htmlFor="phone">Phone Number</Label>
               <Input
                 id="phone"
-                type="tel"
-                placeholder="Enter your phone number"
+                {...phoneInputProps}
                 hasError={!!errors.phone}
-                {...register('phone', {
-                  pattern: {
-                    value: /^[+]?[1-9][\d]{0,15}$/,
-                    message: 'Invalid phone number'
-                  }
-                })}
+                {...register('phone', phoneRegisterOptional)}
+                onInput={handlePhoneInput}
               />
               {errors.phone && (
                 <ErrorMessage>

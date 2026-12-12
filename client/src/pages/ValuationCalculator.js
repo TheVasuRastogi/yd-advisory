@@ -4,6 +4,12 @@ import { motion } from 'framer-motion';
 import { FiBriefcase, FiFileText, FiDollarSign, FiTrendingUp, FiShield, FiCheckCircle } from 'react-icons/fi';
 import SEO from '../components/SEO';
 import { innerPageHeroBackground } from '../styles/heroMixins';
+import {
+  sanitizePhoneDigits,
+  PHONE_PATTERN,
+  PHONE_ERROR,
+  phoneInputProps,
+} from '../utils/phone';
 
 const CalculatorContainer = styled.div`
   padding-top: 120px;
@@ -265,7 +271,7 @@ const ValuationCalculator = () => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: name === 'phone' ? sanitizePhoneDigits(value) : value
     }));
   };
 
@@ -278,6 +284,7 @@ const ValuationCalculator = () => {
     if (!formData.lastName.trim()) nextErrors.lastName = 'Last name is required';
     if (!formData.companyName.trim()) nextErrors.companyName = 'Company name is required';
     if (!emailRe.test(formData.email)) nextErrors.email = 'Enter a valid email';
+    if (!PHONE_PATTERN.test(formData.phone)) nextErrors.phone = PHONE_ERROR;
     if (!formData.industry) nextErrors.industry = 'Select your industry';
     if (!formData.revenue) nextErrors.revenue = 'Select revenue range';
 
@@ -437,13 +444,13 @@ const ValuationCalculator = () => {
                     <FormGroup>
                       <label htmlFor="phone">Phone Number</label>
                       <input
-                        type="tel"
+                        {...phoneInputProps}
                         id="phone"
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        placeholder="+971 50 123 4567"
                       />
+                      {errors.phone && <span className="error-text">{errors.phone}</span>}
                     </FormGroup>
                   </FormGrid>
                 </FormSection>

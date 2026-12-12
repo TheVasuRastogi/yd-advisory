@@ -10,6 +10,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import FloatingActionButtons from './components/FloatingActionButtons';
+import CookieConsent from './components/CookieConsent';
 
 // Pages
 import Home from './pages/Home';
@@ -80,6 +81,7 @@ function App() {
             </main>
             <Footer />
             <FloatingActionButtons />
+            <CookieConsent />
           </div>
         </Router>
       </ThemeProvider>

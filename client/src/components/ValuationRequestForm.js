@@ -2,6 +2,11 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { useForm } from 'react-hook-form';
 import { FiSend, FiCheckCircle } from 'react-icons/fi';
+import {
+  phoneInputProps,
+  phoneRegisterRequired,
+  handlePhoneInput,
+} from '../utils/phone';
 
 const ValuationFormContainer = styled.div`
   max-width: 600px;
@@ -363,11 +368,11 @@ const ValuationRequestForm = ({ onSubmit, isSubmitting = false, showTitle = true
                 Phone number<span className="required">*</span>
               </label>
               <input
-                type="tel"
                 id="phone"
-                {...register('phone', { required: 'Phone number is required' })}
+                {...phoneInputProps}
+                {...register('phone', phoneRegisterRequired)}
+                onInput={handlePhoneInput}
                 className={errors.phone ? 'error' : ''}
-                placeholder="+1 (555) 123-4567"
               />
               {errors.phone && (
                 <div className="error-message">{errors.phone.message}</div>

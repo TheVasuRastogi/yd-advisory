@@ -1,29 +1,31 @@
 // Google Analytics and SEO tracking utilities
+import { hasAnalyticsConsent } from './cookieConsent';
 
 // Google Analytics setup (replace with your GA4 measurement ID)
 export const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX'; // Replace with your actual GA4 ID
 
-// Initialize Google Analytics
+// Initialize Google Analytics (only after analytics cookie consent)
 export const initGA = () => {
-  if (typeof window !== 'undefined' && GA_MEASUREMENT_ID) {
-    // Load Google Analytics script
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-    document.head.appendChild(script);
+  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID) return;
+  if (!hasAnalyticsConsent()) return;
+  if (window.__ydGaInitialized) return;
 
-    // Initialize gtag
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    window.gtag = gtag;
-    gtag('js', new Date());
-    gtag('config', GA_MEASUREMENT_ID);
-  }
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.appendChild(script);
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', GA_MEASUREMENT_ID);
+  window.__ydGaInitialized = true;
 };
 
 // Track page views
 export const trackPageView = (url) => {
-  if (typeof window !== 'undefined' && window.gtag) {
+  if (typeof window !== 'undefined' && window.gtag && hasAnalyticsConsent()) {
     window.gtag('config', GA_MEASUREMENT_ID, {
       page_path: url,
     });
@@ -32,7 +34,7 @@ export const trackPageView = (url) => {
 
 // Track events
 export const trackEvent = (action, category, label, value) => {
-  if (typeof window !== 'undefined' && window.gtag) {
+  if (typeof window !== 'undefined' && window.gtag && hasAnalyticsConsent()) {
     window.gtag('event', action, {
       event_category: category,
       event_label: label,

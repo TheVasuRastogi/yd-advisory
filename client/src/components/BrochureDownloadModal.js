@@ -3,6 +3,11 @@ import styled from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { FiX, FiDownload, FiMail, FiPhone, FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
+import {
+  phoneInputProps,
+  phoneRegisterRequired,
+  handlePhoneInput,
+} from '../utils/phone';
 
 const ModalOverlay = styled(motion.div)`
   position: fixed;
@@ -355,16 +360,10 @@ const BrochureDownloadModal = ({ isOpen, onClose, brochureUrl = DEFAULT_BROCHURE
                   </Label>
                   <Input
                     id="phone"
-                    type="tel"
-                    placeholder="Enter your phone number"
+                    {...phoneInputProps}
                     hasError={!!errors.phone}
-                    {...register('phone', { 
-                      required: 'Phone number is required',
-                      pattern: {
-                        value: /^[+]?[1-9][\d]{0,15}$/,
-                        message: 'Invalid phone number'
-                      }
-                    })}
+                    {...register('phone', phoneRegisterRequired)}
+                    onInput={handlePhoneInput}
                   />
                   {errors.phone && (
                     <ErrorMessage>

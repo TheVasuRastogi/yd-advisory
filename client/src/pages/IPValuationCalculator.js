@@ -5,6 +5,12 @@ import { FiArrowLeft, FiPieChart, FiTrendingUp, FiDollarSign, FiPercent, FiMail,
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import PageHero from '../components/PageHero';
+import {
+  sanitizePhoneDigits,
+  PHONE_PATTERN,
+  PHONE_ERROR,
+  phoneInputProps,
+} from '../utils/phone';
 
 const CalculatorContainer = styled.div`
   min-height: 100vh;
@@ -560,7 +566,7 @@ const IPValuationCalculator = () => {
   const handleContactChange = (field, value) => {
     setContactData(prev => ({
       ...prev,
-      [field]: value
+      [field]: field === 'phone' ? sanitizePhoneDigits(value) : value
     }));
   };
 
@@ -887,6 +893,11 @@ const IPValuationCalculator = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(contactData.email)) {
       alert('Please enter a valid email address.');
+      return;
+    }
+
+    if (!PHONE_PATTERN.test(contactData.phone)) {
+      alert(PHONE_ERROR);
       return;
     }
     
@@ -1906,10 +1917,9 @@ Thank you for your expertise.`);
                     Phone Number
                   </Label>
                   <Input
-                    type="tel"
+                    {...phoneInputProps}
                     value={contactData.phone}
                     onChange={(e) => handleContactChange('phone', e.target.value)}
-                    placeholder="Enter your phone number"
                     required
                   />
                 </FormGroup>

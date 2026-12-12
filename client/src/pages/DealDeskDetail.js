@@ -6,6 +6,11 @@ import { useForm } from 'react-hook-form';
 import { FiDownload, FiArrowLeft, FiTrendingUp, FiTarget, FiFileText, FiClock, FiBell, FiX, FiMail, FiPhone, FiCheckCircle, FiAlertCircle, FiEye } from 'react-icons/fi';
 import SEO from '../components/SEO';
 import { innerPageHeroBackground } from '../styles/heroMixins';
+import {
+  phoneInputProps,
+  phoneRegisterRequired,
+  handlePhoneInput,
+} from '../utils/phone';
 
 /* ─── Data ─── */
 const REPORT_PDF = '/documents/YD_Deal_Desk_July_2026_Green_Report.pdf';
@@ -1326,16 +1331,10 @@ const DealDeskDetail = () => {
                     </FormLabel>
                     <FormInput
                       id="dd-phone"
-                      type="tel"
-                      placeholder="Enter your phone number"
+                      {...phoneInputProps}
                       $hasError={!!errors.phone}
-                      {...register('phone', {
-                        required: 'Phone number is required',
-                        pattern: {
-                          value: /^[+]?[1-9][\d]{0,15}$/,
-                          message: 'Invalid phone number',
-                        },
-                      })}
+                      {...register('phone', phoneRegisterRequired)}
+                      onInput={handlePhoneInput}
                     />
                     {errors.phone && (
                       <FieldError>
